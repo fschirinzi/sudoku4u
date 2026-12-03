@@ -12,7 +12,7 @@ A mobile-first Sudoku game written in plain HTML, CSS and vanilla JavaScript. It
 - **Mistake handling**: mistakes can be shown immediately. You can turn on a 3-mistake limit, or turn mistake checking off and use *Check board* from the menu. Duplicate digits are always shown in red.
 - **Highlighting** of the selected row, column and box, and of identical numbers (notes included).
 - **Timer** with pause. The game pauses automatically when you switch apps, and the board is hidden while paused.
-- **Auto-save**: close the browser and continue later.
+- **Auto-save and resume**: the whole game is saved in the browser's `localStorage` after every move and every second. That includes the board, notes, mistakes, hints, time, undo history, the selected cell and Notes mode. When you come back, the game opens paused on a **Continue** screen that shows the level, the time so far and when it was saved, so no time is counted until you are ready. Statistics and settings are saved too. If the browser blocks storage (for example in some private modes), a warning is shown.
 - **Statistics** per difficulty: games won, win rate, best and average time, current and best streak.
 - **Light and dark themes**, which follow the system setting by default.
 - Optional vibration feedback, and an option to hide numbers that are already complete.

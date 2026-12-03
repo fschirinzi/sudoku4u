@@ -30,8 +30,19 @@
       return raw ? JSON.parse(raw) : fallback;
     } catch (e) { return fallback; }
   }
+  let storageWarned = false;
   function store(key, value) {
-    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* storage full or disabled */ }
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      // Storage disabled (e.g. some private modes) or full: warn once, keep playing.
+      if (!storageWarned) {
+        storageWarned = true;
+        setTimeout(() => toast('⚠️ Progress can\'t be saved in this browser mode'), 0);
+      }
+      return false;
+    }
   }
 
   const settings = Object.assign({}, DEFAULT_SETTINGS, load(KEY_SETTINGS, {}));
@@ -100,7 +111,13 @@
 
   function saveGame() {
     if (!game) return;
-    const copy = Object.assign({}, game, { history: game.history.slice(-200) });
+    // Everything needed to resume exactly where the player left off.
+    const copy = Object.assign({}, game, {
+      history: game.history.slice(-200),
+      selected,
+      notesMode,
+      savedAt: Date.now()
+    });
     store(KEY_GAME, copy);
   }
 
@@ -341,6 +358,7 @@
       const el = e.target.closest('.cell');
       if (!el) return;
       selected = +el.dataset.i;
+      saveGame();
       render();
     });
 
@@ -471,6 +489,16 @@
     return h ? `${h}:${mm}:${ss}` : `${mm}:${ss}`;
   }
 
+  function timeAgo(ts) {
+    const min = Math.round((Date.now() - ts) / 60000);
+    if (min < 1) return 'just now';
+    if (min < 60) return `${min} min ago`;
+    const h = Math.round(min / 60);
+    if (h < 24) return `${h} h ago`;
+    const d = Math.round(h / 24);
+    return `${d} day${d > 1 ? 's' : ''} ago`;
+  }
+
   /* ---------- Timer & pause ---------- */
   function anyDialogOpen() { return $$('dialog').some((d) => d.open); }
 
@@ -478,8 +506,14 @@
     if (!game || game.done || paused || document.hidden || anyDialogOpen()) return;
     game.time++;
     $('#st-time').textContent = fmtTime(game.time);
-    if (game.time % 5 === 0) saveGame();
+    saveGame();
   }, 1000);
+
+  function toggleNotesMode() {
+    notesMode = !notesMode;
+    saveGame();
+    render();
+  }
 
   function setPaused(p) {
     if (!game || game.done) return;
@@ -495,6 +529,7 @@
     }
   });
   window.addEventListener('pagehide', saveGame);
+  window.addEventListener('beforeunload', saveGame);
 
   /* ---------- Dialogs ---------- */
   function openDialog(sel) {
@@ -589,9 +624,13 @@
     $('#btn-undo').addEventListener('click', undo);
     $('#btn-erase').addEventListener('click', erase);
     $('#btn-hint').addEventListener('click', hint);
-    $('#btn-notes').addEventListener('click', () => { notesMode = !notesMode; render(); });
+    $('#btn-notes').addEventListener('click', toggleNotesMode);
     $('#btn-pause').addEventListener('click', () => setPaused(!paused));
-    $('#btn-resume').addEventListener('click', () => setPaused(false));
+    $('#btn-resume').addEventListener('click', () => {
+      $('#btn-resume').textContent = '▶ Resume';
+      $('#resume-info').textContent = '';
+      setPaused(false);
+    });
 
     $$('.diff').forEach((b) => b.addEventListener('click', () => {
       if (!confirmAbandon()) return;
@@ -642,7 +681,7 @@
         return;
       }
       const lower = k.toLowerCase();
-      if (lower === 'n') { notesMode = !notesMode; render(); }
+      if (lower === 'n') toggleNotesMode();
       else if (lower === 'z') undo();
       else if (lower === 'h') hint();
       else if (lower === 'p' || k === ' ') { e.preventDefault(); setPaused(!paused); }
@@ -656,8 +695,21 @@
     bindControls();
     const saved = load(KEY_GAME, null);
     if (isValidSaved(saved)) {
-      game = Object.assign({ history: [], mistakes: 0, hints: 0, time: 0 }, saved);
+      const { selected: sel, notesMode: nm, savedAt } = saved;
+      delete saved.selected; delete saved.notesMode; delete saved.savedAt;
+      game = Object.assign({ history: [], mistakes: 0, hints: 0, time: 0, done: false, lost: false }, saved);
+      selected = Number.isInteger(sel) && sel >= -1 && sel < 81 ? sel : -1;
+      notesMode = !!nm;
       if (game.done && !game.lost) $('#board').classList.add('solved');
+      if (!game.done && gameInProgress()) {
+        // Coming back to an unfinished game: start paused so no time is lost
+        // until the player is ready, and show what they are returning to.
+        paused = true;
+        $('#btn-resume').textContent = '▶ Continue';
+        $('#resume-info').textContent =
+          `${S.DIFFICULTIES[game.difficulty].label} · ${fmtTime(game.time)}` +
+          (savedAt ? ` · saved ${timeAgo(savedAt)}` : '');
+      }
       applySettings();
       if (game.done) setTimeout(() => openDialog('#dlg-menu'), 300);
     } else {

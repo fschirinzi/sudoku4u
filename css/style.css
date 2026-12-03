@@ -209,6 +209,8 @@ dialog ul { padding-left: 20px; }
 .primary.big { font-size: 1.1rem; padding: 14px 28px; width: auto; }
 .end-actions .primary.big { width: 100%; }
 .pause-overlay .primary { margin: 0; }
+.resume-box { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.resume-info { color: var(--muted); font-weight: 600; font-size: .95rem; }
 
 .row {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;

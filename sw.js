@@ -1,5 +1,5 @@
 /* Offline support: cache the app shell, serve it cache-first and refresh in the background. */
-const CACHE = 'sudoku4u-v1';
+const CACHE = 'sudoku4u-v2';
 const ASSETS = [
   './',
   'index.html',
