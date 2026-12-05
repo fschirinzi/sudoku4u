@@ -13,7 +13,7 @@
   <title>Sudoku4U</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -72,6 +72,7 @@
       <button id="btn-check">✓ Check board</button>
       <button id="btn-autonotes">✎ Fill all notes</button>
       <button id="btn-stats">📊 Statistics</button>
+      <button id="btn-install" class="hidden">📲 Install app</button>
       <button id="btn-help">? How to play</button>
     </div>
     <button class="close" data-close>Close</button>
@@ -120,6 +121,24 @@
       <li>Add this page to your home screen to play offline like an app.</li>
     </ul>
     <p class="muted">Keyboard: arrows to move, 1–9 to enter, Backspace to erase, N notes, Z undo, H hint, P pause.</p>
+    <button class="close" data-close>Got it</button>
+  </dialog>
+
+  <!-- Install hint (iOS: manual "Add to Home Screen") -->
+  <dialog id="dlg-install" class="sheet">
+    <div class="install-head">
+      <img src="icons/apple-touch-icon.png" alt="" width="60" height="60">
+      <div>
+        <h2>Install Sudoku4U</h2>
+        <p class="muted">Add it to your Home Screen to play full-screen and offline, like an app.</p>
+      </div>
+    </div>
+    <ol class="install-steps">
+      <li>Tap the <b>Share</b> button <svg class="inline-ico" viewBox="0 0 24 24" aria-label="Share"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> <span class="muted">(Safari: bottom bar · Chrome: next to the address bar)</span></li>
+      <li>Scroll down and tap <b>Add to Home Screen</b> <svg class="inline-ico" viewBox="0 0 24 24" aria-label="Add"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></li>
+      <li>Tap <b>Add</b>. Sudoku4U now appears on your Home Screen.</li>
+    </ol>
+    <p class="muted">Tip: the Home Screen app keeps its own saved game and statistics, separate from the browser.</p>
     <button class="close" data-close>Got it</button>
   </dialog>
 

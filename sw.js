@@ -1,5 +1,5 @@
 /* Offline support: cache the app shell, serve it cache-first and refresh in the background. */
-const CACHE = 'sudoku4u-v2';
+const CACHE = 'sudoku4u-v3';
 const ASSETS = [
   './',
   'index.html',
@@ -9,7 +9,8 @@ const ASSETS = [
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-192.png',
-  'icons/icon-512.png'
+  'icons/icon-512.png',
+  'icons/apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (e) => {

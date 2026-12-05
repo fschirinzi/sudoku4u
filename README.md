@@ -17,6 +17,7 @@ A mobile-first Sudoku game written in plain HTML, CSS and vanilla JavaScript. It
 - **Light and dark themes**, which follow the system setting by default.
 - Optional vibration feedback, and an option to hide numbers that are already complete.
 - **Installable PWA that works offline**: use "Add to Home Screen" and it runs full-screen like an app.
+- **Install help on iOS**: iOS never offers to install a web app by itself, so iPhone and iPad users get a one-time guide to *Share → Add to Home Screen*. The guide can be opened again from the menu (**Install app**). On Android and desktop Chrome, that menu entry opens the browser's own install prompt. The home-screen icon is provided at the 180×180 size iOS uses.
 - A side-by-side layout in landscape, and keyboard support on desktop (arrow keys, 1–9, Backspace, N, Z, H, P).
 
 ## Publishing on GitHub Pages

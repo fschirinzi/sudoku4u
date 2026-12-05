@@ -646,6 +646,18 @@
     $('#btn-autonotes').addEventListener('click', () => { closeDialog($('#dlg-menu')); fillAllNotes(); });
     $('#btn-stats').addEventListener('click', () => { renderStats(); openDialog('#dlg-stats'); });
     $('#btn-help').addEventListener('click', () => openDialog('#dlg-help'));
+    $('#btn-install').addEventListener('click', () => {
+      if (deferredInstall) {
+        closeDialog($('#dlg-menu'));
+        deferredInstall.prompt();
+        deferredInstall.userChoice.finally(() => { deferredInstall = null; updateInstallButton(); });
+      } else {
+        openDialog('#dlg-install');
+      }
+    });
+    // After the first-visit help is closed, follow up with the install hint.
+    $('#dlg-help').addEventListener('close', () => setTimeout(maybeShowInstallHint, 250));
+    $('#dlg-install').addEventListener('close', () => store(KEY_INSTALL_HINT, true));
     $('#btn-reset-stats').addEventListener('click', () => {
       if (!window.confirm('Reset all statistics?')) return;
       stats = {};
@@ -688,6 +700,40 @@
     });
   }
 
+  /* ---------- Install (Home Screen) ---------- */
+  const KEY_INSTALL_HINT = 'sudoku4u.installHintSeen';
+  let deferredInstall = null; // Android/desktop Chrome install prompt
+
+  function isStandalone() {
+    return window.navigator.standalone === true ||
+      window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches;
+  }
+
+  function isIOS() {
+    const ua = navigator.userAgent;
+    // iPadOS 13+ reports itself as a Mac, but has a touch screen.
+    return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  }
+
+  function updateInstallButton() {
+    const canInstall = !isStandalone() && (isIOS() || deferredInstall);
+    $('#btn-install').classList.toggle('hidden', !canInstall);
+  }
+
+  // iOS never offers to install a web app by itself, so explain it once.
+  function maybeShowInstallHint() {
+    if (!isIOS() || isStandalone() || load(KEY_INSTALL_HINT, false) || anyDialogOpen()) return;
+    openDialog('#dlg-install');
+  }
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    updateInstallButton();
+  });
+  window.addEventListener('appinstalled', () => { deferredInstall = null; updateInstallButton(); });
+
   /* ---------- Boot ---------- */
   function init() {
     buildBoard();
@@ -720,6 +766,9 @@
         openDialog('#dlg-help');
       }
     }
+
+    updateInstallButton();
+    setTimeout(maybeShowInstallHint, 600);
 
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('sw.js').catch(() => { /* offline support unavailable */ });

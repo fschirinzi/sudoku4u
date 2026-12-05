@@ -238,6 +238,13 @@ dialog ul { padding-left: 20px; }
 .end-grid div { background: var(--btn); border-radius: 12px; padding: 10px; }
 .end-grid b { display: block; font-size: 1.2rem; }
 .end-grid span { font-size: .72rem; color: var(--muted); text-transform: uppercase; }
+.install-head { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
+.install-head img { border-radius: 14px; flex: none; box-shadow: 0 2px 8px rgba(0,0,0,.2); }
+.install-head h2 { margin: 0 0 4px; }
+.install-head p { margin: 0; }
+.install-steps { padding-left: 22px; margin: 12px 0; }
+.install-steps li { margin-bottom: 10px; }
+.inline-ico { width: 20px; height: 20px; vertical-align: -4px; color: var(--accent); }
 .badge { color: var(--accent); font-weight: 700; margin: 6px 0 0; }
 
 .toast {
