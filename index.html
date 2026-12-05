@@ -19,27 +19,27 @@
 <body>
   <div id="app">
     <header class="topbar">
-      <button class="icon-btn" id="btn-menu" aria-label="Menu">
+      <button class="icon-btn" id="btn-menu" aria-label="Menu" data-i18n-aria="menu">
         <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       <h1 class="title">Sudoku<span>4U</span></h1>
-      <button class="icon-btn" id="btn-settings" aria-label="Settings">
+      <button class="icon-btn" id="btn-settings" aria-label="Settings" data-i18n-aria="settings">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </button>
     </header>
 
     <section class="status">
-      <div class="stat"><span class="stat-label">Level</span><span id="st-difficulty">–</span></div>
-      <div class="stat"><span class="stat-label">Mistakes</span><span id="st-mistakes">0</span></div>
-      <div class="stat"><span class="stat-label">Hints</span><span id="st-hints">0</span></div>
-      <button class="stat timer" id="btn-pause" aria-label="Pause">
-        <span class="stat-label">Time</span>
+      <div class="stat"><span class="stat-label" data-i18n="level">Level</span><span id="st-difficulty">–</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="mistakes">Mistakes</span><span id="st-mistakes">0</span></div>
+      <div class="stat"><span class="stat-label" data-i18n="hints">Hints</span><span id="st-hints">0</span></div>
+      <button class="stat timer" id="btn-pause" aria-label="Pause" data-i18n-aria="pause">
+        <span class="stat-label" data-i18n="time">Time</span>
         <span><span id="st-time">00:00</span> <svg class="pause-ico" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></span>
       </button>
     </section>
 
     <main class="board-wrap">
-      <div id="board" class="board" role="grid" aria-label="Sudoku board"></div>
+      <div id="board" class="board" role="grid" aria-label="Sudoku board" data-i18n-aria="board"></div>
       <div id="pause-overlay" class="pause-overlay hidden">
         <div class="resume-box">
           <button id="btn-resume" class="primary big">▶ Resume</button>
@@ -49,10 +49,10 @@
     </main>
 
     <section class="tools">
-      <button class="tool" id="btn-undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span>Undo</span></button>
-      <button class="tool" id="btn-erase"><svg viewBox="0 0 24 24"><path d="M20 20H8l-5-5a2 2 0 0 1 0-2.8L12.2 3a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L11 20"/><path d="m6 10 8 8"/></svg><span>Erase</span></button>
-      <button class="tool" id="btn-notes"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Notes <b id="notes-state">OFF</b></span></button>
-      <button class="tool" id="btn-hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Hint</span></button>
+      <button class="tool" id="btn-undo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg><span data-i18n="undo">Undo</span></button>
+      <button class="tool" id="btn-erase"><svg viewBox="0 0 24 24"><path d="M20 20H8l-5-5a2 2 0 0 1 0-2.8L12.2 3a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L11 20"/><path d="m6 10 8 8"/></svg><span data-i18n="erase">Erase</span></button>
+      <button class="tool" id="btn-notes"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span><span data-i18n="notes">Notes</span> <b id="notes-state">OFF</b></span></button>
+      <button class="tool" id="btn-hint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span data-i18n="hint">Hint</span></button>
     </section>
 
     <section id="numpad" class="numpad"></section>
@@ -60,68 +60,71 @@
 
   <!-- Menu dialog -->
   <dialog id="dlg-menu" class="sheet">
-    <h2>New game</h2>
+    <h2 data-i18n="newGame">New game</h2>
     <div class="diff-list">
-      <button class="diff" data-diff="easy">Easy</button>
-      <button class="diff" data-diff="medium">Medium</button>
-      <button class="diff" data-diff="hard">Hard</button>
-      <button class="diff" data-diff="expert">Expert</button>
+      <button class="diff" data-diff="easy" data-i18n="diff.easy">Easy</button>
+      <button class="diff" data-diff="medium" data-i18n="diff.medium">Medium</button>
+      <button class="diff" data-diff="hard" data-i18n="diff.hard">Hard</button>
+      <button class="diff" data-diff="expert" data-i18n="diff.expert">Expert</button>
     </div>
     <div class="menu-list">
-      <button id="btn-restart">↺ Restart this puzzle</button>
-      <button id="btn-check">✓ Check board</button>
-      <button id="btn-autonotes">✎ Fill all notes</button>
-      <button id="btn-stats">📊 Statistics</button>
-      <button id="btn-install" class="hidden">📲 Install app</button>
-      <button id="btn-help">? How to play</button>
+      <button id="btn-restart" data-i18n="menu.restart">↺ Restart this puzzle</button>
+      <button id="btn-check" data-i18n="menu.check">✓ Check board</button>
+      <button id="btn-autonotes" data-i18n="menu.fillNotes">✎ Fill all notes</button>
+      <button id="btn-stats" data-i18n="menu.stats">📊 Statistics</button>
+      <button id="btn-install" class="hidden" data-i18n="menu.install">📲 Install app</button>
+      <button id="btn-help" data-i18n="menu.help">? How to play</button>
     </div>
-    <button class="close" data-close>Close</button>
+    <button class="close" data-close data-i18n="close">Close</button>
   </dialog>
 
   <!-- Settings dialog -->
   <dialog id="dlg-settings" class="sheet">
-    <h2>Settings</h2>
-    <label class="row">Theme
+    <h2 data-i18n="settings">Settings</h2>
+    <label class="row"><span data-i18n="set.language">Language</span>
+      <select id="set-language"></select>
+    </label>
+    <label class="row"><span data-i18n="set.theme">Theme</span>
       <select id="set-theme">
-        <option value="auto">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
+        <option value="auto" data-i18n="theme.auto">System</option>
+        <option value="light" data-i18n="theme.light">Light</option>
+        <option value="dark" data-i18n="theme.dark">Dark</option>
       </select>
     </label>
-    <label class="row">Show mistakes immediately <input type="checkbox" id="set-showMistakes"></label>
-    <label class="row">Mistake limit (3 = game over) <input type="checkbox" id="set-mistakeLimit"></label>
-    <label class="row">Highlight row, column &amp; box <input type="checkbox" id="set-highlightArea"></label>
-    <label class="row">Highlight identical numbers <input type="checkbox" id="set-highlightSame"></label>
-    <label class="row">Auto-remove notes <input type="checkbox" id="set-autoRemoveNotes"></label>
-    <label class="row">Hide completed numbers <input type="checkbox" id="set-hideCompleted"></label>
-    <label class="row">Show timer <input type="checkbox" id="set-showTimer"></label>
-    <label class="row">Vibration feedback <input type="checkbox" id="set-vibrate"></label>
-    <button class="close" data-close>Done</button>
+    <label class="row"><span data-i18n-html="set.showMistakes">Show mistakes immediately</span> <input type="checkbox" id="set-showMistakes"></label>
+    <label class="row"><span data-i18n-html="set.mistakeLimit">Mistake limit (3 = game over)</span> <input type="checkbox" id="set-mistakeLimit"></label>
+    <label class="row"><span data-i18n-html="set.highlightArea">Highlight row, column &amp; box</span> <input type="checkbox" id="set-highlightArea"></label>
+    <label class="row"><span data-i18n-html="set.highlightSame">Highlight identical numbers</span> <input type="checkbox" id="set-highlightSame"></label>
+    <label class="row"><span data-i18n-html="set.autoRemoveNotes">Auto-remove notes</span> <input type="checkbox" id="set-autoRemoveNotes"></label>
+    <label class="row"><span data-i18n-html="set.hideCompleted">Hide completed numbers</span> <input type="checkbox" id="set-hideCompleted"></label>
+    <label class="row"><span data-i18n-html="set.showTimer">Show timer</span> <input type="checkbox" id="set-showTimer"></label>
+    <label class="row"><span data-i18n-html="set.vibrate">Vibration feedback</span> <input type="checkbox" id="set-vibrate"></label>
+    <button class="close" data-close data-i18n="done">Done</button>
   </dialog>
 
   <!-- Stats dialog -->
   <dialog id="dlg-stats" class="sheet">
-    <h2>Statistics</h2>
+    <h2 data-i18n="stats.title">Statistics</h2>
     <div id="stats-body"></div>
-    <button id="btn-reset-stats" class="danger">Reset statistics</button>
-    <button class="close" data-close>Close</button>
+    <button id="btn-reset-stats" class="danger" data-i18n="stats.reset">Reset statistics</button>
+    <button class="close" data-close data-i18n="close">Close</button>
   </dialog>
 
   <!-- Help dialog -->
   <dialog id="dlg-help" class="sheet">
-    <h2>How to play</h2>
-    <p>Fill the grid so that every <b>row</b>, every <b>column</b> and every <b>3×3 box</b> contains the digits 1 to 9 exactly once.</p>
+    <h2 data-i18n="help.title">How to play</h2>
+    <p data-i18n-html="help.intro">Fill the grid so that every <b>row</b>, every <b>column</b> and every <b>3×3 box</b> contains the digits 1 to 9 exactly once.</p>
     <ul>
-      <li>Tap a cell, then tap a number to fill it in.</li>
-      <li>Turn on <b>Notes</b> to pencil in candidates. Long-press a number to place it as a note even when Notes is off.</li>
-      <li><b>Hint</b> reveals the selected cell (or the easiest empty one).</li>
-      <li><b>Undo</b> reverts your last move; <b>Erase</b> clears a cell.</li>
-      <li>The small number under each digit tells how many are still missing.</li>
-      <li>Your game is saved automatically – you can close the browser and continue later.</li>
-      <li>Add this page to your home screen to play offline like an app.</li>
+      <li data-i18n-html="help.l1">Tap a cell, then tap a number to fill it in.</li>
+      <li data-i18n-html="help.l2">Turn on <b>Notes</b> to pencil in candidates. Long-press a number to place it as a note even when Notes is off.</li>
+      <li data-i18n-html="help.l3"><b>Hint</b> reveals the selected cell (or the easiest empty one).</li>
+      <li data-i18n-html="help.l4"><b>Undo</b> reverts your last move; <b>Erase</b> clears a cell.</li>
+      <li data-i18n-html="help.l5">The small number under each digit tells how many are still missing.</li>
+      <li data-i18n-html="help.l6">Your game is saved automatically – you can close the browser and continue later.</li>
+      <li data-i18n-html="help.l7">Add this page to your home screen to play offline like an app.</li>
     </ul>
-    <p class="muted">Keyboard: arrows to move, 1–9 to enter, Backspace to erase, N notes, Z undo, H hint, P pause.</p>
-    <button class="close" data-close>Got it</button>
+    <p class="muted" data-i18n="help.keys">Keyboard: arrows to move, 1–9 to enter, Backspace to erase, N notes, Z undo, H hint, P pause.</p>
+    <button class="close" data-close data-i18n="gotIt">Got it</button>
   </dialog>
 
   <!-- Install hint (iOS: manual "Add to Home Screen") -->
@@ -129,17 +132,17 @@
     <div class="install-head">
       <img src="icons/apple-touch-icon.png" alt="" width="60" height="60">
       <div>
-        <h2>Install Sudoku4U</h2>
-        <p class="muted">Add it to your Home Screen to play full-screen and offline, like an app.</p>
+        <h2 data-i18n="install.title">Install Sudoku4U</h2>
+        <p class="muted" data-i18n="install.lead">Add it to your Home Screen to play full-screen and offline, like an app.</p>
       </div>
     </div>
     <ol class="install-steps">
-      <li>Tap the <b>Share</b> button <svg class="inline-ico" viewBox="0 0 24 24" aria-label="Share"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> <span class="muted">(Safari: bottom bar · Chrome: next to the address bar)</span></li>
-      <li>Scroll down and tap <b>Add to Home Screen</b> <svg class="inline-ico" viewBox="0 0 24 24" aria-label="Add"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></li>
-      <li>Tap <b>Add</b>. Sudoku4U now appears on your Home Screen.</li>
+      <li><span data-i18n-html="install.s1">Tap the <b>Share</b> button</span> <svg class="inline-ico" viewBox="0 0 24 24" aria-label="Share"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg> <span class="muted" data-i18n="install.s1note">(Safari: bottom bar · Chrome: next to the address bar)</span></li>
+      <li><span data-i18n-html="install.s2">Scroll down and tap <b>Add to Home Screen</b></span> <svg class="inline-ico" viewBox="0 0 24 24" aria-label="Add"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></li>
+      <li data-i18n-html="install.s3">Tap <b>Add</b>. Sudoku4U now appears on your Home Screen.</li>
     </ol>
-    <p class="muted">Tip: the Home Screen app keeps its own saved game and statistics, separate from the browser.</p>
-    <button class="close" data-close>Got it</button>
+    <p class="muted" data-i18n="install.tip">Tip: the Home Screen app keeps its own saved game and statistics, separate from the browser.</p>
+    <button class="close" data-close data-i18n="gotIt">Got it</button>
   </dialog>
 
   <!-- Win / Game over dialog -->
@@ -148,13 +151,14 @@
     <h2 id="end-title">Solved!</h2>
     <div id="end-body"></div>
     <div class="end-actions">
-      <button id="btn-end-new" class="primary big">New game</button>
-      <button id="btn-end-retry" class="hidden">Try again</button>
+      <button id="btn-end-new" class="primary big" data-i18n="newGame">New game</button>
+      <button id="btn-end-retry" class="hidden" data-i18n="end.tryAgain">Try again</button>
     </div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/i18n.js"></script>
   <script src="js/sudoku.js"></script>
   <script src="js/app.js"></script>
 </body>

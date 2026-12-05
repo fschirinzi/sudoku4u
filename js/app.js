@@ -3,6 +3,9 @@
   'use strict';
 
   const S = window.Sudoku;
+  const L = window.I18N;
+  const t = L.t;
+  const diffLabel = (d) => t(`diff.${d}`);
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
@@ -12,6 +15,7 @@
   const MISTAKE_LIMIT = 3;
 
   const DEFAULT_SETTINGS = {
+    language: 'auto',
     theme: 'auto',
     showMistakes: true,
     mistakeLimit: false,
@@ -39,7 +43,7 @@
       // Storage disabled (e.g. some private modes) or full: warn once, keep playing.
       if (!storageWarned) {
         storageWarned = true;
-        setTimeout(() => toast('⚠️ Progress can\'t be saved in this browser mode'), 0);
+        setTimeout(() => toast(t('toast.storage')), 0);
       }
       return false;
     }
@@ -51,6 +55,7 @@
   let selected = -1;
   let notesMode = false;
   let paused = false;
+  let resumeInfo = null; // set when returning to a saved game (shows "Continue")
   let flashCells = new Set();
   let checkedWrong = new Set();
 
@@ -198,7 +203,7 @@
   function undo() {
     if (!game || game.done || paused) return;
     const changes = game.history.pop();
-    if (!changes) { toast('Nothing to undo'); return; }
+    if (!changes) { toast(t('toast.nothingToUndo')); return; }
     for (let k = changes.length - 1; k >= 0; k--) {
       const c = changes[k];
       game.values[c.i] = c.v;
@@ -253,7 +258,7 @@
       }
     }
     if (changes.length) game.history.push(changes);
-    toast('Notes filled in');
+    toast(t('toast.notesFilled'));
     afterMove();
   }
 
@@ -265,8 +270,8 @@
       if (!game.values[i]) empty++;
       else if (game.values[i] !== game.solution[i]) checkedWrong.add(i);
     }
-    if (checkedWrong.size) toast(`${checkedWrong.size} wrong cell${checkedWrong.size > 1 ? 's' : ''} found`);
-    else toast(`All good so far! ${empty} cell${empty === 1 ? '' : 's'} left`);
+    if (checkedWrong.size) toast(t('toast.wrong', { n: checkedWrong.size }));
+    else toast(t('toast.allGood', { n: empty }));
     render();
   }
 
@@ -311,16 +316,16 @@
     buzz([60, 60, 120]);
 
     $('#end-emoji').textContent = '🎉';
-    $('#end-title').textContent = 'Solved!';
+    $('#end-title').textContent = t('end.solved');
     $('#end-body').innerHTML = `
       <div class="end-grid">
-        <div><b>${S.DIFFICULTIES[game.difficulty].label}</b><span>Level</span></div>
-        <div><b>${fmtTime(game.time)}</b><span>Time</span></div>
-        <div><b>${game.mistakes}</b><span>Mistakes</span></div>
-        <div><b>${game.hints}</b><span>Hints</span></div>
+        <div><b>${diffLabel(game.difficulty)}</b><span>${t('level')}</span></div>
+        <div><b>${fmtTime(game.time)}</b><span>${t('time')}</span></div>
+        <div><b>${game.mistakes}</b><span>${t('mistakes')}</span></div>
+        <div><b>${game.hints}</b><span>${t('hints')}</span></div>
       </div>
-      ${record ? '<p class="badge">🏆 New best time!</p>' : `<p class="muted">Best: ${fmtTime(st.best)}</p>`}
-      ${st.streak > 1 ? `<p class="muted">🔥 ${st.streak} wins in a row</p>` : ''}`;
+      ${record ? `<p class="badge">${t('end.newBest')}</p>` : `<p class="muted">${t('end.best', { t: fmtTime(st.best) })}</p>`}
+      ${st.streak > 1 ? `<p class="muted">${t('end.streak', { n: st.streak })}</p>` : ''}`;
     $('#btn-end-retry').classList.add('hidden');
     setTimeout(() => openDialog('#dlg-end'), 900);
   }
@@ -334,8 +339,8 @@
     saveGame();
     render();
     $('#end-emoji').textContent = '😕';
-    $('#end-title').textContent = 'Game over';
-    $('#end-body').innerHTML = `<p>You made ${MISTAKE_LIMIT} mistakes. Give it another try!</p>`;
+    $('#end-title').textContent = t('end.gameOver');
+    $('#end-body').innerHTML = `<p>${t('end.lost', { n: MISTAKE_LIMIT })}</p>`;
     $('#btn-end-retry').classList.remove('hidden');
     openDialog('#dlg-end');
   }
@@ -367,7 +372,6 @@
       const b = document.createElement('button');
       b.className = 'num';
       b.innerHTML = `${d}<small></small>`;
-      b.setAttribute('aria-label', `Number ${d}`);
       attachNumberHandlers(b, d);
       pad.appendChild(b);
       numEls.push(b);
@@ -443,7 +447,7 @@
           el.textContent = '';
         }
       }
-      el.setAttribute('aria-label', `Row ${S.ROW[i] + 1}, column ${S.COL[i] + 1}, ${v || 'empty'}`);
+      el.setAttribute('aria-label', t('aria.cell', { r: S.ROW[i] + 1, c: S.COL[i] + 1, v: v || t('aria.empty') }));
     }
 
     if (flashCells.size) {
@@ -462,22 +466,28 @@
     numEls.forEach((b, k) => {
       const d = k + 1, left = 9 - counts[d];
       b.querySelector('small').textContent = left > 0 ? left : '';
+      b.setAttribute('aria-label', t('aria.number', { n: d }));
       b.classList.toggle('done', left <= 0);
       b.classList.toggle('hide', left <= 0 && settings.hideCompleted);
     });
 
     $('#numpad').classList.toggle('notes-mode', notesMode);
     $('#btn-notes').classList.toggle('on', notesMode);
-    $('#notes-state').textContent = notesMode ? 'ON' : 'OFF';
+    $('#notes-state').textContent = notesMode ? t('on') : t('off');
     $('#btn-undo').disabled = !game.history.length || game.done;
 
-    $('#st-difficulty').textContent = S.DIFFICULTIES[game.difficulty].label;
+    $('#st-difficulty').textContent = diffLabel(game.difficulty);
     $('#st-mistakes').textContent = settings.showMistakes
       ? (settings.mistakeLimit ? `${game.mistakes}/${MISTAKE_LIMIT}` : game.mistakes)
       : '–';
     $('#st-hints').textContent = game.hints;
     $('#st-time').textContent = fmtTime(game.time);
     $('#pause-overlay').classList.toggle('hidden', !paused);
+    $('#btn-resume').textContent = resumeInfo ? t('continue') : t('resume');
+    $('#resume-info').textContent = resumeInfo
+      ? `${diffLabel(game.difficulty)} · ${fmtTime(game.time)}` +
+        (resumeInfo.savedAt ? ` · ${t('savedAgo', { ago: timeAgo(resumeInfo.savedAt) })}` : '')
+      : '';
     boardEl.style.visibility = paused ? 'hidden' : '';
     $$('.diff').forEach((b) => b.classList.toggle('current', b.dataset.diff === game.difficulty));
   }
@@ -491,12 +501,11 @@
 
   function timeAgo(ts) {
     const min = Math.round((Date.now() - ts) / 60000);
-    if (min < 1) return 'just now';
-    if (min < 60) return `${min} min ago`;
+    if (min < 1) return t('ago.now');
+    if (min < 60) return t('ago.min', { n: min });
     const h = Math.round(min / 60);
-    if (h < 24) return `${h} h ago`;
-    const d = Math.round(h / 24);
-    return `${d} day${d > 1 ? 's' : ''} ago`;
+    if (h < 24) return t('ago.hour', { n: h });
+    return t('ago.day', { n: Math.round(h / 24) });
   }
 
   /* ---------- Timer & pause ---------- */
@@ -555,11 +564,11 @@
       const st = statFor(d);
       const rate = st.played ? Math.round((st.won / st.played) * 100) + '%' : '–';
       const avg = st.won ? fmtTime(Math.round(st.totalTime / st.won)) : '–';
-      return `<tr><td><b>${S.DIFFICULTIES[d].label}</b></td><td>${st.won}/${st.played}</td><td>${rate}</td>
+      return `<tr><td><b>${diffLabel(d)}</b></td><td>${st.won}/${st.played}</td><td>${rate}</td>
         <td>${fmtTime(st.best)}</td><td>${avg}</td><td>${st.streak} <span class="muted">(${st.bestStreak})</span></td></tr>`;
     }).join('');
     $('#stats-body').innerHTML = `<table class="stats-table">
-      <thead><tr><th>Level</th><th>Won</th><th>Rate</th><th>Best</th><th>Avg</th><th>Streak</th></tr></thead>
+      <thead><tr><th>${t('level')}</th><th>${t('stats.won')}</th><th>${t('stats.rate')}</th><th>${t('stats.best')}</th><th>${t('stats.avg')}</th><th>${t('stats.streak')}</th></tr></thead>
       <tbody>${rows}</tbody></table>`;
   }
 
@@ -571,13 +580,29 @@
     $$('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', dark ? '#14161c' : '#f5f6fa'));
   }
 
+  function applyLanguage() {
+    L.setLang(settings.language);
+    L.apply();
+    const sel = $('#set-language');
+    sel.innerHTML = `<option value="auto">${t('lang.auto')}</option>` +
+      Object.entries(L.LANGS).map(([code, name]) => `<option value="${code}">${name}</option>`).join('');
+    sel.value = settings.language;
+    if ($('#dlg-stats').open) renderStats();
+  }
+
   function applySettings() {
+    applyLanguage();
     applyTheme();
     document.body.classList.toggle('no-timer', !settings.showTimer);
     render();
   }
 
   function bindSettings() {
+    $('#set-language').addEventListener('change', (e) => {
+      settings.language = e.target.value;
+      store(KEY_SETTINGS, settings);
+      applySettings();
+    });
     $('#set-theme').value = settings.theme;
     $('#set-theme').addEventListener('change', (e) => {
       settings.theme = e.target.value;
@@ -614,7 +639,7 @@
   }
 
   function confirmAbandon() {
-    return !gameInProgress() || window.confirm('Start a new game? Your current progress will be lost.');
+    return !gameInProgress() || window.confirm(t('confirm.new'));
   }
 
   /* ---------- Wiring ---------- */
@@ -627,8 +652,7 @@
     $('#btn-notes').addEventListener('click', toggleNotesMode);
     $('#btn-pause').addEventListener('click', () => setPaused(!paused));
     $('#btn-resume').addEventListener('click', () => {
-      $('#btn-resume').textContent = '▶ Resume';
-      $('#resume-info').textContent = '';
+      resumeInfo = null;
       setPaused(false);
     });
 
@@ -638,7 +662,7 @@
       newGame(b.dataset.diff);
     }));
     $('#btn-restart').addEventListener('click', () => {
-      if (gameInProgress() && !window.confirm('Restart this puzzle from the beginning?')) return;
+      if (gameInProgress() && !window.confirm(t('confirm.restart'))) return;
       closeDialog($('#dlg-menu'));
       restartGame();
     });
@@ -659,7 +683,7 @@
     $('#dlg-help').addEventListener('close', () => setTimeout(maybeShowInstallHint, 250));
     $('#dlg-install').addEventListener('close', () => store(KEY_INSTALL_HINT, true));
     $('#btn-reset-stats').addEventListener('click', () => {
-      if (!window.confirm('Reset all statistics?')) return;
+      if (!window.confirm(t('confirm.resetStats'))) return;
       stats = {};
       store(KEY_STATS, stats);
       renderStats();
@@ -751,10 +775,7 @@
         // Coming back to an unfinished game: start paused so no time is lost
         // until the player is ready, and show what they are returning to.
         paused = true;
-        $('#btn-resume').textContent = '▶ Continue';
-        $('#resume-info').textContent =
-          `${S.DIFFICULTIES[game.difficulty].label} · ${fmtTime(game.time)}` +
-          (savedAt ? ` · saved ${timeAgo(savedAt)}` : '');
+        resumeInfo = { savedAt };
       }
       applySettings();
       if (game.done) setTimeout(() => openDialog('#dlg-menu'), 300);

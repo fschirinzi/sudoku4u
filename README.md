@@ -14,6 +14,7 @@ A mobile-first Sudoku game written in plain HTML, CSS and vanilla JavaScript. It
 - **Timer** with pause. The game pauses automatically when you switch apps, and the board is hidden while paused.
 - **Auto-save and resume**: the whole game is saved in the browser's `localStorage` after every move and every second. That includes the board, notes, mistakes, hints, time, undo history, the selected cell and Notes mode. When you come back, the game opens paused on a **Continue** screen that shows the level, the time so far and when it was saved, so no time is counted until you are ready. Statistics and settings are saved too. If the browser blocks storage (for example in some private modes), a warning is shown.
 - **Statistics** per difficulty: games won, win rate, best and average time, current and best streak.
+- **Available in English, German, Italian and Spanish**: the game follows the phone's language, and you can change it under Settings → Language.
 - **Light and dark themes**, which follow the system setting by default.
 - Optional vibration feedback, and an option to hide numbers that are already complete.
 - **Installable PWA that works offline**: use "Add to Home Screen" and it runs full-screen like an app.
@@ -43,6 +44,7 @@ Opening `index.html` directly also works, but offline support (the service worke
 | `css/style.css` | Styles, themes, responsive layout |
 | `js/sudoku.js` | Solver, uniqueness check and puzzle generator |
 | `js/app.js` | Game state, input, rendering, settings, statistics |
+| `js/i18n.js` | Translations (en, de, it, es) and language detection |
 | `sw.js`, `manifest.webmanifest`, `icons/` | Offline support and home-screen install |
 
 If you change any file, increase `CACHE` in `sw.js` (for example to `sudoku4u-v2`) so that installed copies pick up the update.
